@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/corysell/zet-cmd/internal/config"
-	"github.com/corysell/zet-cmd/internal/model"
-	"github.com/corysell/zet-cmd/internal/test/sqltest"
+	"github.com/corysell/zet/internal/config"
+	"github.com/corysell/zet/internal/model"
+	"github.com/corysell/zet/internal/test/sqltest"
 )
 
 var ctx = context.Background()

@@ -1,4 +1,4 @@
-# Neovim Setup for zet-cmd
+# Neovim Setup for zet
 
 ## Prerequisites
 
@@ -40,12 +40,12 @@ Create (or replace) your Neovim config file:
 | Windows | `%LOCALAPPDATA%\nvim\init.lua` |
 | macOS / Linux | `~/.config/nvim/init.lua` |
 
-Paste the following, replacing the zet-cmd path with your local clone:
+Paste the following, replacing the zet path with your local clone:
 
 ```lua
--- ── zet-cmd custom runtime ────────────────────────────────────────────────
--- Point this to wherever you cloned zet-cmd
-vim.opt.runtimepath:append("/path/to/zet-cmd/contrib/nvim")
+-- ── zet custom runtime ────────────────────────────────────────────────
+-- Point this to wherever you cloned zet
+vim.opt.runtimepath:append("/path/to/zet/contrib/nvim")
 
 -- ── Bootstrap lazy.nvim (auto-installs on first launch) ──────────────────
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -115,7 +115,7 @@ Open any `.md` file and render-markdown activates automatically:
 
 Open Neovim and run `:Lazy update` to pull the latest versions.
 
-## What's Included from zet-cmd
+## What's Included from zet
 
 The `contrib/nvim/` directory provides:
 

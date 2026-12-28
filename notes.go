@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/corysell/zet-cmd/internal/model"
-	"github.com/corysell/zet-cmd/internal/repository"
-	"github.com/corysell/zet-cmd/pkg/fs"
-	"github.com/corysell/zet-cmd/pkg/ui"
+	"github.com/corysell/zet/internal/model"
+	"github.com/corysell/zet/internal/repository"
+	"github.com/corysell/zet/pkg/fs"
+	"github.com/corysell/zet/pkg/ui"
 )
 
 func create(zr repository.ZettelRepository, filename, title string) (*model.Zettel, error) {

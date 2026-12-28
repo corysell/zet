@@ -31,7 +31,7 @@ jobs:
             stage="$RUNNER_TEMP/$GOOS-$GOARCH" && mkdir -p "$stage"
             cp README.md LICENSE "$stage"
             ext=""; [ "$GOOS" = windows ] && ext=.exe
-            go build -trimpath -ldflags="-s -w" -o "$stage/zet$ext" ./cmd/zet
+            go build -trimpath -ldflags="-s -w" -o "$stage/zet$ext" .
             name="zet_${TAG}_${GOOS}_${GOARCH}"
             if [ "$GOOS" = windows ]; then
               (cd "$stage" && zip -q "$out/$name.zip" ./*)

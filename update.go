@@ -7,16 +7,16 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/corysell/zet-cmd/pkg/ui"
+	"github.com/corysell/zet/pkg/ui"
 	"github.com/urfave/cli/v2"
 	"golang.org/x/mod/semver"
 )
 
 const (
-	installPath = "github.com/corysell/zet-cmd/cmd/zet"
-	releasesURL = "https://github.com/corysell/zet-cmd/releases/latest"
+	installPath = "github.com/corysell/zet"
+	releasesURL = "https://github.com/corysell/zet/releases/latest"
 	// The Go proxy reports the version that go install resolves.
-	latestURL = "https://proxy.golang.org/github.com/corysell/zet-cmd/@latest"
+	latestURL = "https://proxy.golang.org/github.com/corysell/zet/@latest"
 )
 
 func updateCommand() *cli.Command {

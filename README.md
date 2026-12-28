@@ -1,6 +1,4 @@
-# zet-cmd
-
-`zet-cmd` is the project and repository. It installs a single command, `zet`, which every example below uses.
+# zet
 
 A terminal Zettelkasten for Windows, macOS, and Linux. Capture an idea in a **fleet** note, turn it into a **permanent** note when it's ready, or write about your day in the **journal**. Everything you write lives in Markdown. SQLite powers local search, links, and history.
 
@@ -10,7 +8,7 @@ A terminal Zettelkasten for Windows, macOS, and Linux. Capture an idea in a **fl
 
 ### Download a binary
 
-Choose an archive from [GitHub Releases](https://github.com/corysell/zet-cmd/releases/latest). Windows uses `.zip`. Linux and macOS use `.tar.gz`, with macOS labeled `darwin`. Choose `amd64` for Intel or AMD 64-bit computers and `arm64` for Apple silicon or other 64-bit ARM computers.
+Choose an archive from [GitHub Releases](https://github.com/corysell/zet/releases/latest). Windows uses `.zip`. Linux and macOS use `.tar.gz`, with macOS labeled `darwin`. Choose `amd64` for Intel or AMD 64-bit computers and `arm64` for Apple silicon or other 64-bit ARM computers.
 
 Compare the archive's SHA-256 hash with the matching line in `SHA256SUMS`, then extract it and put `zet` (or `zet.exe`) on your `PATH`.
 
@@ -19,11 +17,11 @@ Compare the archive's SHA-256 hash with the matching line in `SHA256SUMS`, then 
 With [Go](https://go.dev/dl/) 1.26 or later, install the latest release. The build is pure Go and needs no C compiler.
 
 ```sh
-go install github.com/corysell/zet-cmd/cmd/zet@latest
+go install github.com/corysell/zet@latest
 zet --version
 ```
 
-Use `@main` instead of `@latest` for unreleased changes, or run `go install ./cmd/zet` from a clone.
+Use `@main` instead of `@latest` for unreleased changes, or run `go install .` from a clone.
 
 If your shell can't find `zet`, add the directory from `go env GOBIN` to your `PATH`. If that setting is empty, use the `bin` directory under `go env GOPATH`, usually `~/go/bin`.
 
