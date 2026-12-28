@@ -464,6 +464,7 @@ func main() {
 				},
 			},
 			mergeDriverCommand(),
+			updateCommand(),
 			helpCommand(),
 			{
 				Name:        "info",
@@ -517,7 +518,7 @@ func prepare(commands []*cli.Command, start func() error) {
 	for _, cmd := range commands {
 		cmd.HideHelpCommand = true
 		prepare(cmd.Subcommands, start)
-		if action := cmd.Action; action != nil && !slices.Contains([]string{"info", "help", mergeDriver}, cmd.Name) {
+		if action := cmd.Action; action != nil && !slices.Contains([]string{"info", "help", "update", mergeDriver}, cmd.Name) {
 			cmd.Action = func(c *cli.Context) error {
 				if err := start(); err != nil {
 					return err

@@ -8,29 +8,30 @@ A terminal Zettelkasten for Windows, macOS, and Linux. Capture an idea in a **fl
 
 ## Install
 
-Use Go 1.26 or later. The build uses pure Go and needs no C compiler.
+### Download a binary
 
-Install the latest version directly with Go:
+Choose an archive from [GitHub Releases](https://github.com/corysell/zet-cmd/releases/latest). Windows uses `.zip`. Linux and macOS use `.tar.gz`, with macOS labeled `darwin`. Choose `amd64` for Intel or AMD 64-bit computers and `arm64` for Apple silicon or other 64-bit ARM computers.
+
+Compare the archive's SHA-256 hash with the matching line in `SHA256SUMS`, then extract it and put `zet` (or `zet.exe`) on your `PATH`.
+
+### Install with Go
+
+With [Go](https://go.dev/dl/) 1.26 or later, install the latest release. The build is pure Go and needs no C compiler.
 
 ```sh
 go install github.com/corysell/zet-cmd/cmd/zet@latest
 zet --version
 ```
 
-Use `@main` instead of `@latest` for unreleased changes.
-
-Or build from a clone:
-
-```sh
-git clone https://github.com/corysell/zet-cmd.git
-cd zet-cmd
-go install ./cmd/zet
-zet --version
-```
-
-Either way the binary is named `zet`.
+Use `@main` instead of `@latest` for unreleased changes, or run `go install ./cmd/zet` from a clone.
 
 If your shell can't find `zet`, add the directory from `go env GOBIN` to your `PATH`. If that setting is empty, use the `bin` directory under `go env GOPATH`, usually `~/go/bin`.
+
+### Update
+
+Run `zet update` to check for a newer release. It shows the command to run or the page to download from. zet never checks on its own and never replaces itself.
+
+### Other tools
 
 Interactive pickers use [fzf](https://github.com/junegunn/fzf). Install [bat](https://github.com/sharkdp/bat) for highlighted previews. For editing, set `EDITOR` to a command that waits for you to close the file, such as `nvim` or `code --wait`. Otherwise zet looks for `nvim`, `vim`, then `nano`.
 
@@ -261,12 +262,13 @@ Run `zet --help` for the full list or `zet journal --help` for one command. Outp
 | `merge [src] [dst]` | `mg` | Save to merge and remove the source, or quit without saving to cancel |
 | `brokenlinks` | | Report missing and ambiguous wikilink targets |
 | `info` | | Show config paths |
+| `update` | | Check for a newer version of zet |
 
 ## Development
 
 `make test` runs the tests and `make lint` the static checks. CI runs the tests on Linux, macOS, and Windows, and the static checks once. The Neovim plugin has its own test: `nvim --clean --headless -l contrib/nvim/test.lua`.
 
-To release, push a tag such as `v0.5.0`. The version shown by `zet --version` comes from that tag, and a workflow publishes the binaries.
+To release, push a tag such as `v0.5.0`. The version shown by `zet --version` comes from that tag, and a workflow publishes the archives and checksums.
 
 `modernc.org/libc` must stay at the exact version listed in the `go.mod` of `modernc.org/sqlite`. Check it after updating dependencies.
 
