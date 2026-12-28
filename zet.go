@@ -10,11 +10,11 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/corysell/zet-cmd/internal/config"
-	"github.com/corysell/zet-cmd/internal/model"
-	"github.com/corysell/zet-cmd/internal/repository"
-	"github.com/corysell/zet-cmd/internal/todo"
-	"github.com/corysell/zet-cmd/pkg/fs"
+	"github.com/corysell/zet/internal/config"
+	"github.com/corysell/zet/internal/model"
+	"github.com/corysell/zet/internal/repository"
+	"github.com/corysell/zet/internal/todo"
+	"github.com/corysell/zet/pkg/fs"
 )
 
 // History returns the 50 most recently opened notes.

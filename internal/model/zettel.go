@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/corysell/zet-cmd/internal/config"
+	"github.com/corysell/zet/internal/config"
 	"github.com/gosimple/slug"
 )
 

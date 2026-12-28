@@ -145,6 +145,14 @@ func TestNoSideEffects(t *testing.T) {
 			t.Fatalf("%v created the notes folder", args)
 		}
 	}
+	// Nothing listens on this proxy, so the update check fails without the network.
+	t.Setenv("HTTPS_PROXY", "http://127.0.0.1:1")
+	if out, err := zet(t, root, "update"); err == nil {
+		t.Fatal(out)
+	}
+	if _, err := os.Stat(root); !os.IsNotExist(err) {
+		t.Fatal("update created the notes folder")
+	}
 }
 
 func TestHelpAndAliases(t *testing.T) {

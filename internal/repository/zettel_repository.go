@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/corysell/zet-cmd/internal/config"
-	"github.com/corysell/zet-cmd/internal/model"
-	"github.com/corysell/zet-cmd/pkg/database"
+	"github.com/corysell/zet/internal/config"
+	"github.com/corysell/zet/internal/model"
+	"github.com/corysell/zet/pkg/database"
 	"github.com/jmoiron/sqlx"
 )
 

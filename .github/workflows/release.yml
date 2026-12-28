@@ -22,16 +22,25 @@ jobs:
       - name: Build
         env:
           CGO_ENABLED: "0"
+          TAG: ${{ github.ref_name }}
         # Build outside the checkout: extra files there mark the version "+dirty".
         run: |
           out="$RUNNER_TEMP/dist" && mkdir -p "$out"
           for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
             export GOOS="${target%/*}" GOARCH="${target#*/}"
+            stage="$RUNNER_TEMP/$GOOS-$GOARCH" && mkdir -p "$stage"
+            cp README.md LICENSE "$stage"
             ext=""; [ "$GOOS" = windows ] && ext=.exe
-            go build -trimpath -ldflags="-s -w" -o "$out/zet-$GOOS-$GOARCH$ext" ./cmd/zet
+            go build -trimpath -ldflags="-s -w" -o "$stage/zet$ext" .
+            name="zet_${TAG}_${GOOS}_${GOARCH}"
+            if [ "$GOOS" = windows ]; then
+              (cd "$stage" && zip -q "$out/$name.zip" ./*)
+            else
+              tar -czf "$out/$name.tar.gz" -C "$stage" zet README.md LICENSE
+            fi
           done
-          cd "$out" && sha256sum zet-* > checksums.txt
-          ./zet-linux-amd64 --version
+          "$RUNNER_TEMP/linux-amd64/zet" --version
+          cd "$out" && sha256sum zet_* > SHA256SUMS
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}

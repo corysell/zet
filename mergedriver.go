@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/corysell/zet-cmd/internal/model"
+	"github.com/corysell/zet/internal/model"
 	"github.com/urfave/cli/v2"
 )
 

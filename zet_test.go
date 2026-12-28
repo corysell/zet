@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/corysell/zet-cmd/internal/config"
-	"github.com/corysell/zet-cmd/internal/model"
-	"github.com/corysell/zet-cmd/internal/repository"
-	"github.com/corysell/zet-cmd/internal/test/sqltest"
+	"github.com/corysell/zet/internal/config"
+	"github.com/corysell/zet/internal/model"
+	"github.com/corysell/zet/internal/repository"
+	"github.com/corysell/zet/internal/test/sqltest"
 )
 
 // TestMain doubles as the zet binary, so tests can run whole commands and Git

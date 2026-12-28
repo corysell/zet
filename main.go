@@ -10,12 +10,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/corysell/zet-cmd/internal/config"
-	"github.com/corysell/zet-cmd/internal/migrate"
-	"github.com/corysell/zet-cmd/internal/repository"
-	"github.com/corysell/zet-cmd/pkg/database"
-	"github.com/corysell/zet-cmd/pkg/fs"
-	"github.com/corysell/zet-cmd/pkg/ui"
+	"github.com/corysell/zet/internal/config"
+	"github.com/corysell/zet/internal/migrate"
+	"github.com/corysell/zet/internal/repository"
+	"github.com/corysell/zet/pkg/database"
+	"github.com/corysell/zet/pkg/fs"
+	"github.com/corysell/zet/pkg/ui"
 	"github.com/urfave/cli/v2"
 )
 
@@ -464,6 +464,7 @@ func main() {
 				},
 			},
 			mergeDriverCommand(),
+			updateCommand(),
 			helpCommand(),
 			{
 				Name:        "info",
@@ -517,7 +518,7 @@ func prepare(commands []*cli.Command, start func() error) {
 	for _, cmd := range commands {
 		cmd.HideHelpCommand = true
 		prepare(cmd.Subcommands, start)
-		if action := cmd.Action; action != nil && !slices.Contains([]string{"info", "help", mergeDriver}, cmd.Name) {
+		if action := cmd.Action; action != nil && !slices.Contains([]string{"info", "help", "update", mergeDriver}, cmd.Name) {
 			cmd.Action = func(c *cli.Context) error {
 				if err := start(); err != nil {
 					return err

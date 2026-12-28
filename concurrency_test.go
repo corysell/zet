@@ -7,9 +7,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/corysell/zet-cmd/internal/config"
-	"github.com/corysell/zet-cmd/internal/repository"
-	"github.com/corysell/zet-cmd/internal/test/sqltest"
+	"github.com/corysell/zet/internal/config"
+	"github.com/corysell/zet/internal/repository"
+	"github.com/corysell/zet/internal/test/sqltest"
 )
 
 func countRows(t *testing.T, zr repository.ZettelRepository) int {

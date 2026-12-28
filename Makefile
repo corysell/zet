@@ -1,5 +1,5 @@
 BINARY := zet$(shell go env GOEXE)
-CMD    := ./cmd/zet
+CMD    := .
 
 .PHONY: build install test lint tidy clean
 
